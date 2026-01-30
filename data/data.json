@@ -1,0 +1,25 @@
+{
+  "ai_analysis": {
+    "status": "processed_by_colab",
+    "analysis": {
+      "is_sleeping": 0,
+      "concentration": "High (100%)"
+    },
+    "debug_info": {},
+    "processing_timestamp": 1765513062.154099,
+    "input_summary": {
+      "name": "Gayagaya",
+      "concentration_avg": 99.99831174713334,
+      "concentration_max": 99,
+      "concentration_min": 99,
+      "num_predictions": 153
+    },
+    "summary": {
+      "集中": 5.88235294117647,
+      "眠気": 94.11764705882352,
+      "寝落ち": 0.0
+    },
+    "avg_concentration": 0.9999831174713334
+  },
+  "username": "Gayagaya"
+}

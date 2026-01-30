@@ -1,0 +1,11 @@
+{
+    "wrist": 45,
+    "elbow": 126,
+    "shoulder": 90,
+    "color": {
+        "r": 74,
+        "g": 45,
+        "b": 184
+    },
+    "brightness": 50
+}

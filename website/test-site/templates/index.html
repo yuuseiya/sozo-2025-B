@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<title>AI 支援照明ロボット UI</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+	<header>
+		<h1>AI 支援学習照明コントローラー</h1>
+	</header>
+	<div class="user-info"> ようこそ、<span id="username-display">ゲスト</span> さん </div>
+	<div id="visual-feedback-area">
+		<h2 id="status-text">ロボットの状態：オフライン</h2>
+		<div id="active-visual" class="light-off">
+			<img id="stop-motion-image" src="../static/photo/updown/group1/updownup.png" alt="animation">
+		</div>
+	</div>
+	<div id="control-panel">
+		<p>集中度スコア: <span id="concentration">N/A</span></p>
+		<p id="timer-display">経過時間: 00:00:00<br>💪 腕立て 0 回相当</p>
+		<button id="show-study-log-button">📚 勉強記録</button>
+		<h3>基本操作</h3>
+		<button id="power-toggle" data-status="off">電源をオンにする</button>
+		<button id="open-settings-button">💡 照明設定を開く</button>
+		<button id="open-robot-move-button">🤖 ロボット動作を開く</button>
+	</div>
+	<footer>
+		<p>※ サーバー起動が必要です</p>
+	</footer>
+	<div id="setting-modal" class="hidden">
+		<div class="modal-content">
+			<div id="brightness-control">
+				<label for="brightness-slider-modal"> 明るさ：<span id="brightness-value-modal">50</span>% </label>
+				<div class="slider-group">
+					<div class="icon-min">☀︎</div>
+					<input type="range" id="brightness-slider-modal" min="0" max="100" value="50">
+					<div class="icon-max">🔆</div>
+				</div>
+			</div>
+			<div id="color-controls-modal">
+				<h3>色相環</h3>
+				<div id="picker-container"></div>
+				<button id="reset-color-button">色をリセット</button>
+			</div>
+		</div>
+	</div>
+	<div id="robot-move-modal" class="hidden">
+		<div class="modal-content">
+			<h2>ロボット操作リモコン</h2>
+			<!-- <div class="robot-status-visual">
+				<img id="robot-status-image" src="../static/photo/arm.jpg" alt="ロボットの現在の状態">
+			</div> -->
+			<p>スライダーでアームの角度を調整します。</p>
+			<div id="arm-controls">
+				<div class="control-group">
+					<h3>肘 <span id="arm-value-display">90</span>°</h3>
+					<div class="slider-wrapper">
+						<input type="range" id="arm-slider" class="robot-slider" min="50" max="130" value="90" step="1">
+						<button id="arm-home" class="home-btn" title="初期位置へ">●</button>
+					</div>
+				</div>
+				<!-- <div class="control-group">
+					<h3>手首 <span id="wrist-value-display">45</span>°</h3>
+					<div class="slider-wrapper">
+						<input type="range" id="wrist-slider" class="robot-slider" min="15" max="75" value="45"
+							step="5">
+						<button id="wrist-home" class="home-btn" title="初期位置へ">●</button>
+					</div>
+				</div> -->
+				<div class="control-group">
+					<h3>肩 <span id="shoulder-value-display">90</span>°</h3>
+					<div class="slider-wrapper">
+						<input type="range" id="shoulder-slider" class="robot-slider" min="70" max="110" value="90"
+							step="5">
+						<button id="shoulder-home" class="home-btn" title="初期位置へ">●</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="study-log-modal" class="hidden">
+		<div class="modal-content swipe-container">
+			<h2>📚 勉強記録</h2>
+
+			<!-- タブ切り替えボタン -->
+			<div class="tab-buttons">
+				<button class="tab-btn active" data-tab="list">記録一覧</button>
+				<button class="tab-btn" data-tab="chart">週間グラフ</button>
+			</div>
+
+			<!-- 記録一覧ビュー -->
+			<div id="log-content-area" class="tab-content active">
+				<div id="loading-indicator">読み込み中...</div>
+				<div id="study-logs-list"></div>
+			</div>
+
+			<!-- 週間グラフビュー -->
+			<div id="chart-content-area" class="tab-content">
+				<div id="chart-loading">読み込み中...</div>
+				<div id="weekly-chart-container">
+					<canvas id="weekly-chart"></canvas>
+				</div>
+			</div>
+
+			<button id="close-log-modal-button">閉じる</button>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/vanilla-picker@2.12.3/dist/vanilla-picker.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.1.2/socket.io.js" defer></script>
+	<script>
+		const LOCAL_PC_IP = '{{ local_ip }}'; 
+	</script>
+	<script type="module" src="../static/api.js" defer></script>
+	<script type="module" src="../static/state.js" defer></script>
+	<script type="module" src="../static/main.js" defer></script>
+	<script type="module" src="../static/lightingModal.js" defer></script>
+	<script type="module" src="../static/robotModal.js" defer></script>
+	<script type="module" src="../static/studyLogModal.js" defer></script>
+	<script src="../static/animation.js" defer></script>
+	<!-- <script src="../static/illuminatingrobot.js" defer></script> -->
+</body>
+</html>
